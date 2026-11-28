@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Leave;
 use App\Models\Midwife;
+use App\Models\Notification;
 use App\Support\DariDate;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -149,6 +150,8 @@ class LeaveAdminController extends Controller
             $midwife->update(['leave_balance' => max(0, $midwife->leave_balance - $days)]);
         }
 
+        $this->notifyDecision($leave, true, $request->input('note'));
+
         return back()->with('ok', 'رخصتی تایید شد.');
     }
 
@@ -166,6 +169,24 @@ class LeaveAdminController extends Controller
             'review_note' => $request->input('note'),
         ]);
 
+        $this->notifyDecision($leave, false, $request->input('note'));
+
         return back()->with('ok', 'درخواست رخصتی رد شد.');
+    }
+
+    /** Feature 31 — the midwife sees the decision in her app's notifications. */
+    private function notifyDecision(Leave $leave, bool $approved, ?string $note): void
+    {
+        if (! $leave->midwife_id) {
+            return;
+        }
+        $range = DariDate::dayMonthYear($leave->from_date) . ' تا ' . DariDate::dayMonthYear($leave->to_date);
+        Notification::create([
+            'title' => $approved ? 'رخصتی شما تأیید شد' : 'درخواست رخصتی شما رد شد',
+            'body' => 'رخصتی ' . $range . ($note ? ' — یادداشت دفتر: ' . $note : ''),
+            'target' => 'midwife',
+            'midwife_id' => $leave->midwife_id,
+            'created_by' => $leave->reviewed_by,
+        ]);
     }
 }

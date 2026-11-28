@@ -118,4 +118,12 @@
         </div>
     </form>
 </div>
+
+<div class="card">
+    <div class="card-title">{{ \App\Support\PanelText::t('نسخهٔ پشتیبان (Backup)') }}</div>
+    <p class="form-hint">{{ \App\Support\PanelText::t('یک فایل شامل تمام معلومات سیستم (کلسترها، قابله‌ها، حاضری‌ها و راپورها) دانلود می‌شود. این فایل را در جای امن نگه دارید.') }}</p>
+    <div class="form-actions">
+        <a class="btn btn-primary" href="{{ route('admin.backup') }}">{{ \App\Support\PanelText::t('دانلود نسخهٔ پشتیبان') }}</a>
+    </div>
+</div>
 @endsection

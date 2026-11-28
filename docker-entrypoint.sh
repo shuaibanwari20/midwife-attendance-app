@@ -28,8 +28,12 @@ if [ -n "${DB_URL:-}" ]; then
     mv /tmp/env.tmp "$ENV_FILE"
     echo "DB_CONNECTION=pgsql" >> "$ENV_FILE"
     echo "DB_URL=${DB_URL}" >> "$ENV_FILE"
-    php /var/www/html/app-core/artisan migrate --force
-    php /var/www/html/app-core/artisan db:seed --class=AdminSeeder --force
+    # Migrations must run over the DIRECT Neon endpoint: the pooled
+    # (PgBouncer transaction-mode) endpoint aborts multi-statement DDL
+    # transactions (SQLSTATE 25P02). The app itself keeps the pooled URL.
+    DIRECT_URL=$(printf '%s' "$DB_URL" | sed 's/-pooler\././')
+    DB_URL="$DIRECT_URL" php /var/www/html/app-core/artisan migrate --force
+    DB_URL="$DIRECT_URL" php /var/www/html/app-core/artisan db:seed --class=AdminSeeder --force
     chown -R www-data:www-data /var/www/html/app-core/storage /var/www/html/app-core/bootstrap/cache
 fi
 exec "$@"

@@ -49,6 +49,11 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            // Neon's pooler is PgBouncer in transaction mode, which breaks
+            // named prepared statements — emulate prepares client-side.
+            'options' => [
+                PDO::ATTR_EMULATE_PREPARES => true,
+            ],
         ],
 
     ],

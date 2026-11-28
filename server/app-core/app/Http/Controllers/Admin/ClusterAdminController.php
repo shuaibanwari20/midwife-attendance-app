@@ -19,14 +19,16 @@ class ClusterAdminController extends Controller
 
     public function create(): View
     {
-        return view('admin.clusters.form', ['cluster' => null]);
+        return view('admin.clusters.form', [
+            'cluster' => null,
+            'nextNumber' => self::nextNumber(),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validated($request);
 
-        $data['code'] = $this->nextCode();
         Cluster::create($data);
 
         return redirect()->route('admin.clusters.index')->with('ok', 'کلستر جدید ایجاد شد.');
@@ -40,7 +42,7 @@ class ClusterAdminController extends Controller
     public function update(Request $request, int $id): RedirectResponse
     {
         $cluster = Cluster::findOrFail($id);
-        $cluster->update($this->validated($request));
+        $cluster->update($this->validated($request, $id));
 
         return redirect()->route('admin.clusters.index')->with('ok', 'کلستر ویرایش شد.');
     }
@@ -58,9 +60,10 @@ class ClusterAdminController extends Controller
         return redirect()->route('admin.clusters.index')->with('ok', 'کلستر حذف شد.');
     }
 
-    private function validated(Request $request): array
+    private function validated(Request $request, ?int $ignoreId = null): array
     {
-        return $request->validate([
+        $data = $request->validate([
+            'number' => ['required', 'integer', 'min:1', 'max:999'],
             'name' => ['required', 'string', 'max:120'],
             'village' => ['required', 'string', 'max:120'],
             'district' => ['nullable', 'string', 'max:120'],
@@ -70,6 +73,8 @@ class ClusterAdminController extends Controller
             'radius_m' => ['required', 'integer', 'min:20', 'max:5000'],
             'active' => ['nullable', 'boolean'],
         ], [
+            'number.required' => 'شمارهٔ کلستر را وارد کنید.',
+            'number.integer' => 'شمارهٔ کلستر باید عدد باشد.',
             'name.required' => 'نام کلستر را وارد کنید.',
             'village.required' => 'نام قریه را وارد کنید.',
             'lat.required' => 'موقعیت را روی نقشه انتخاب کنید.',
@@ -77,12 +82,33 @@ class ClusterAdminController extends Controller
             'lng.required' => 'موقعیت را روی نقشه انتخاب کنید.',
             'radius_m.required' => 'شعاع ساحه را وارد کنید.',
         ]) + ['active' => $request->boolean('active')];
+
+        // The cluster number IS its code (C-07 …) — the admin sets it by hand
+        // (his order, 2026-11-28); it must stay unique across clusters.
+        $code = 'C-'.str_pad((string) ((int) $data['number']), 2, '0', STR_PAD_LEFT);
+        $taken = Cluster::where('code', $code)
+            ->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))
+            ->exists();
+        if ($taken) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'number' => 'این شماره قبلاً برای کلستر دیگری استفاده شده است.',
+            ]);
+        }
+
+        unset($data['number']);
+        $data['code'] = $code;
+
+        return $data;
     }
 
-    private function nextCode(): string
+    /** Next free cluster number: highest number in use + 1. */
+    private static function nextNumber(): int
     {
-        $max = (int) Cluster::max('id');
+        $max = 0;
+        foreach (Cluster::pluck('code') as $code) {
+            $max = max($max, (int) preg_replace('/\D+/', '', (string) $code));
+        }
 
-        return 'C-'.str_pad((string) ($max + 1), 2, '0', STR_PAD_LEFT);
+        return $max + 1;
     }
 }

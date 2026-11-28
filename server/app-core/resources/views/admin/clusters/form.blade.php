@@ -55,8 +55,14 @@
 
         <div class="form-grid">
             <div>
+                <label class="field-label">{{ \App\Support\PanelText::t('شمارهٔ کلستر *') }}</label>
+                <input class="form-control num" type="number" name="number" id="clusterNumber" min="1" max="999"
+                       value="{{ old('number', $cluster ? (int) preg_replace('/\D+/', '', $cluster->code) : ($nextNumber ?? 1)) }}" required>
+                @error('number')<div class="err">{{ $message }}</div>@enderror
+            </div>
+            <div>
                 <label class="field-label">{{ \App\Support\PanelText::t('نام کلستر *') }}</label>
-                <input class="form-control" name="name" value="{{ old('name', $cluster->name ?? 'کلستر '.(43)) }}" required>
+                <input class="form-control" name="name" id="clusterName" value="{{ old('name', $cluster->name ?? 'کلستر '.($nextNumber ?? 1)) }}" required>
             </div>
             <div>
                 <label class="field-label">{{ \App\Support\PanelText::t('نام قریه *') }}</label>
@@ -107,6 +113,20 @@
 @section('scripts')
 <script src="{{ asset('vendor/leaflet/leaflet.js') }}"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+// Keep the auto cluster name in sync with the hand-set number, until the
+// admin types a custom name (his order, 2026-11-28: set the number by hand).
+(function () {
+    var num = document.getElementById('clusterNumber');
+    var name = document.getElementById('clusterName');
+    if (!num || !name) return;
+    num.addEventListener('input', function () {
+        if (/^کلستر \d+$/.test(name.value) && num.value) {
+            name.value = 'کلستر ' + parseInt(num.value, 10);
+        }
+    });
+})();
+</script>
 <script>
     const startLat = parseFloat(document.getElementById('lat').value) || 34.5553;
     const startLng = parseFloat(document.getElementById('lng').value) || 69.2075;

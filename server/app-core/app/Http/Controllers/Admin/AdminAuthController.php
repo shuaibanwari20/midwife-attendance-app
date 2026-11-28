@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\View\View;
 
 class AdminAuthController extends Controller
@@ -26,17 +27,33 @@ class AdminAuthController extends Controller
             'password.required' => 'رمز عبور را وارد کنید.',
         ]);
 
+        // Feature 21 — login lockout: after 5 failed attempts the account
+        // locks for 15 minutes (per email + IP), per the hardening standard.
+        $lockKey = 'admin-login|' . strtolower($credentials['email']) . '|' . $request->ip();
+        if (RateLimiter::tooManyAttempts($lockKey, 5)) {
+            $minutes = (int) ceil(RateLimiter::availableIn($lockKey) / 60);
+
+            return back()->withErrors([
+                'email' => "به دلیل تلاش‌های ناموفق زیاد، ورود موقتاً قفل شد. {$minutes} دقیقه بعد دوباره تلاش کنید.",
+            ])->onlyInput('email');
+        }
+
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
             if (! Auth::user()->is_admin) {
                 Auth::logout();
+                RateLimiter::hit($lockKey, 15 * 60);
 
                 return back()->withErrors(['email' => 'شما دسترسی مدیریت ندارید.']);
             }
 
+            RateLimiter::clear($lockKey);
+
             return redirect()->intended(route('admin.dashboard'));
         }
+
+        RateLimiter::hit($lockKey, 15 * 60);
 
         return back()->withErrors(['email' => 'ایمیل یا رمز عبور نادرست است.'])->onlyInput('email');
     }

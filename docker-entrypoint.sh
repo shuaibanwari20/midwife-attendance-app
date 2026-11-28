@@ -14,4 +14,22 @@ fi
 if [ -n "${APP_URL:-}" ]; then
     sed -i "s|^APP_URL=.*|APP_URL=${APP_URL}|" "$ENV_FILE"
 fi
+
+# Feature 14 — permanent database: when the host provides a Postgres
+# connection string (DATABASE_URL / DB_URL, e.g. Neon), point the app at it
+# and build/refresh the schema on boot. Migrations + the admin seeder are
+# idempotent, so restarts and redeploys never wipe data again.
+if [ -n "${DATABASE_URL:-}" ] && [ -z "${DB_URL:-}" ]; then
+    DB_URL="$DATABASE_URL"
+fi
+if [ -n "${DB_URL:-}" ]; then
+    grep -v '^DB_CONNECTION=' "$ENV_FILE" > /tmp/env.new || true
+    grep -v '^DB_URL=' /tmp/env.new > /tmp/env.tmp || true
+    mv /tmp/env.tmp "$ENV_FILE"
+    echo "DB_CONNECTION=pgsql" >> "$ENV_FILE"
+    echo "DB_URL=${DB_URL}" >> "$ENV_FILE"
+    php /var/www/html/app-core/artisan migrate --force
+    php /var/www/html/app-core/artisan db:seed --class=AdminSeeder --force
+    chown -R www-data:www-data /var/www/html/app-core/storage /var/www/html/app-core/bootstrap/cache
+fi
 exec "$@"

@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=20261126-ps1">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=20261129-s1">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#0A4A51">
     <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png">
@@ -109,6 +109,10 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
             <div class="topbar-title">@yield('title', 'پنل مدیریت')</div>
+            <div class="global-search">
+                <input type="text" id="globalSearch" autocomplete="off" placeholder="{{ \App\Support\PanelText::t('جستجو: نام قابله، کد، کلستر…') }}">
+                <div class="gs-results" id="gsResults"></div>
+            </div>
             <div class="topbar-date">{{ \App\Support\DariDate::full(\App\Support\AttendanceService::now()) }}</div>
             <div class="lang-switch">
                 <a href="{{ route('panel.lang', 'fa') }}" class="{{ app()->getLocale() === 'fa' ? 'active' : '' }}">دری</a>
@@ -149,6 +153,52 @@
         document.getElementById('sideClose').addEventListener('click', closeMenu);
         scrim.addEventListener('click', closeMenu);
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    })();
+</script>
+<script>
+    // Feature 42 — global quick search (topbar)
+    (function () {
+        var input = document.getElementById('globalSearch');
+        var box = document.getElementById('gsResults');
+        if (!input || !box) return;
+        var timer = null, seq = 0;
+        var LBL_M = @json(\App\Support\PanelText::t('قابله‌ها'));
+        var LBL_C = @json(\App\Support\PanelText::t('کلسترها'));
+        var LBL_N = @json(\App\Support\PanelText::t('نتیجه‌ای پیدا نشد'));
+        function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+        function hide() { box.classList.remove('show'); box.innerHTML = ''; }
+        function render(data) {
+            var html = '';
+            if (data.midwives && data.midwives.length) {
+                html += '<div class="gs-head">' + esc(LBL_M) + '</div>';
+                data.midwives.forEach(function (m) {
+                    html += '<a class="gs-item" href="' + esc(m.url) + '"><span class="gs-name">' + esc(m.name) + '</span><span class="gs-meta">' + esc(m.code) + (m.cluster ? ' — ' + esc(m.cluster) : '') + '</span></a>';
+                });
+            }
+            if (data.clusters && data.clusters.length) {
+                html += '<div class="gs-head">' + esc(LBL_C) + '</div>';
+                data.clusters.forEach(function (c) {
+                    html += '<a class="gs-item" href="' + esc(c.url) + '"><span class="gs-name">' + esc(c.name) + '</span><span class="gs-meta">' + esc(c.code) + (c.village ? ' — ' + esc(c.village) : '') + '</span></a>';
+                });
+            }
+            if (!html) html = '<div class="gs-empty">' + esc(LBL_N) + '</div>';
+            box.innerHTML = html;
+            box.classList.add('show');
+        }
+        input.addEventListener('input', function () {
+            var q = input.value.trim();
+            clearTimeout(timer);
+            if (q.length < 2) { hide(); return; }
+            timer = setTimeout(function () {
+                var my = ++seq;
+                fetch('{{ route('admin.search') }}?q=' + encodeURIComponent(q), { headers: { 'Accept': 'application/json' } })
+                    .then(function (r) { return r.json(); })
+                    .then(function (data) { if (my === seq) render(data); })
+                    .catch(function () {});
+            }, 250);
+        });
+        input.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+        document.addEventListener('click', function (e) { if (!e.target.closest('.global-search')) hide(); });
     })();
 </script>
 @yield('scripts')

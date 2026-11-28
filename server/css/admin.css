@@ -115,6 +115,17 @@ body.no-scroll { overflow: hidden; }
   padding: 13px 22px; display: flex; align-items: center; gap: 14px;
 }
 .topbar-title { font-size: 18px; font-weight: 800; }
+.global-search { position: relative; flex: 0 1 340px; }
+.global-search input { width: 100%; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-alt, #EFF4F2); font: inherit; font-size: 13.5px; color: var(--ink); }
+.global-search input:focus { outline: 2px solid var(--teal-600, #11707A); background: #fff; }
+.gs-results { position: absolute; top: calc(100% + 6px); inset-inline-start: 0; width: min(380px, 86vw); background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 14px 40px rgba(9, 45, 50, .18); padding: 6px; display: none; z-index: 900; max-height: 60vh; overflow: auto; }
+.gs-results.show { display: block; }
+.gs-head { font-size: 11.5px; font-weight: 800; color: var(--muted); padding: 8px 10px 4px; }
+.gs-item { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 9px; text-decoration: none; color: var(--ink); }
+.gs-item:hover { background: var(--surface-alt, #EFF4F2); }
+.gs-name { font-weight: 700; font-size: 14px; }
+.gs-meta { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.gs-empty { padding: 12px 10px; color: var(--muted); font-size: 13.5px; }
 .topbar-date { margin-inline-start: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
 .lang-switch { display: flex; gap: 4px; background: var(--surface-alt, #EFF4F2); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
 .lang-switch a { text-decoration: none; font-size: 12.5px; font-weight: 700; color: var(--muted); padding: 4px 12px; border-radius: 999px; }
@@ -303,6 +314,7 @@ textarea.form-control { min-height: 110px; resize: vertical; }
   .topbar { padding: 11px 14px; }
   .topbar-title { font-size: 16.5px; }
   .topbar-date { display: none; }
+  .global-search { flex: 1 1 auto; }
   .page-title h1 { font-size: 19px; }
   #map-canvas { height: 380px; }
 }

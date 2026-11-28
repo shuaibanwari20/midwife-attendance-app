@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\BackupController;
+use App\Http\Controllers\Admin\SearchController;
 use App\Http\Controllers\Admin\HolidayAdminController;
 use App\Http\Controllers\Admin\SurveyAdminController;
 use App\Http\Controllers\Admin\ClusterAdminController;
@@ -94,5 +95,6 @@ Route::prefix('admin')->group(function () {
         Route::post('/settings/rules', [SettingsController::class, 'updateRules'])->name('admin.settings.rules');
         Route::post('/settings/app-version', [SettingsController::class, 'updateAppVersion'])->name('admin.settings.appVersion');
         Route::get('/backup', [BackupController::class, 'download'])->name('admin.backup');
+        Route::get('/search', SearchController::class)->name('admin.search');
     });
 });

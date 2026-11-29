@@ -12,6 +12,11 @@
 
 <div class="card gold-top">
     <h2>{{ \App\Support\PanelText::t('حساب مدیر') }}</h2>
+    @if(auth()->user()->email === 'admin@anwari.tech')
+        <div class="form-hint" style="background:#FDF3E0;border:1px solid #E8C87A;border-radius:8px;padding:8px 12px;margin-bottom:12px;color:#7A5410;">
+            {{ \App\Support\PanelText::t('ایمیل ورود هنوز پیش‌فرض است؛ پیشنهاد می‌شود ایمیل و رمز را همینجا به مشخصات خودتان تغییر دهید.') }}
+        </div>
+    @endif
     <form method="POST" action="{{ route('admin.settings.update') }}">
         @csrf
         <div class="form-grid">
@@ -22,6 +27,11 @@
             <div>
                 <label class="field-label">{{ \App\Support\PanelText::t('ایمیل *') }}</label>
                 <input class="form-control" type="email" name="email" value="{{ old('email', auth()->user()->email) }}" required>
+            </div>
+            <div>
+                <label class="field-label">{{ \App\Support\PanelText::t('رمز عبور فعلی *') }}</label>
+                <input class="form-control" type="password" name="current_password" required autocomplete="current-password">
+                <div class="form-hint">{{ \App\Support\PanelText::t('برای ذخیرهٔ تغییرات حساب، رمز فعلی لازم است') }}</div>
             </div>
             <div>
                 <label class="field-label">{{ \App\Support\PanelText::t('رمز عبور جدید (اختیاری)') }}</label>

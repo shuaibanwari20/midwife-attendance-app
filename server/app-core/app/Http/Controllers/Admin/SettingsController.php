@@ -7,7 +7,9 @@ use App\Models\Setting;
 use App\Support\AttendanceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class SettingsController extends Controller
@@ -91,28 +93,44 @@ class SettingsController extends Controller
 
     public function update(Request $request): RedirectResponse
     {
+        $user = $request->user();
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'email', 'max:160'],
+            'email' => ['required', 'email', 'max:160', Rule::unique('users', 'email')->ignore($user->id)],
+            // Changing the account (name/email/password) always needs the
+            // CURRENT password — an open session alone must not be enough
+            // to take over the only admin account.
+            'current_password' => ['required', 'current_password'],
             'password' => ['nullable', 'string', 'min:6'],
             'password_confirmation' => ['nullable', 'same:password'],
         ], [
             'name.required' => 'نام را وارد کنید.',
             'email.required' => 'ایمیل را وارد کنید.',
             'email.email' => 'ایمیل نامعتبر است.',
+            'email.unique' => 'این ایمیل قبلاً برای حساب دیگری استفاده شده است.',
+            'current_password.required' => 'برای ذخیرهٔ تغییرات حساب، رمز عبور فعلی را وارد کنید.',
+            'current_password.current_password' => 'رمز عبور فعلی نادرست است.',
             'password.min' => 'رمز جدید حداقل 6 حرف باشد.',
             'password_confirmation.same' => 'تکرار رمز مطابقت ندارد.',
         ]);
 
-        $user = $request->user();
         $user->name = $data['name'];
         $user->email = $data['email'];
 
-        if (! empty($data['password'])) {
+        $passwordChanged = ! empty($data['password']);
+        if ($passwordChanged) {
             $user->password = Hash::make($data['password']);
         }
 
         $user->save();
+
+        if ($passwordChanged) {
+            // Sign out every OTHER browser/device; this session stays in.
+            Auth::logoutOtherDevices($data['password']);
+
+            return back()->with('ok', 'مشخصات حساب ذخیره شد و رمز عبور تغییر کرد. نشست‌های دیگر بسته شدند؛ از این پس با ایمیل و رمز جدید وارد شوید.');
+        }
 
         return back()->with('ok', 'تنظیمات حساب ذخیره شد.');
     }

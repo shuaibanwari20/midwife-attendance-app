@@ -23,15 +23,19 @@ if [ -n "${DATABASE_URL:-}" ] && [ -z "${DB_URL:-}" ]; then
     DB_URL="$DATABASE_URL"
 fi
 if [ -n "${DB_URL:-}" ]; then
+    # BOTH the app and the migrations use the DIRECT Neon endpoint: the
+    # pooled (PgBouncer transaction-mode) endpoint silently aborts
+    # multi-statement transactions (SQLSTATE 25P02) — proven live
+    # 2026-11-29: migrations crashed on it, and with the app on the pooled
+    # URL every explicit DB::transaction flow (offline sync, force-delete)
+    # returned HTTP 500 while single-statement writes worked. At this
+    # app's scale (42 midwives + one admin) direct connections are fine.
+    DIRECT_URL=$(printf '%s' "$DB_URL" | sed 's/-pooler\././')
     grep -v '^DB_CONNECTION=' "$ENV_FILE" > /tmp/env.new || true
     grep -v '^DB_URL=' /tmp/env.new > /tmp/env.tmp || true
     mv /tmp/env.tmp "$ENV_FILE"
     echo "DB_CONNECTION=pgsql" >> "$ENV_FILE"
-    echo "DB_URL=${DB_URL}" >> "$ENV_FILE"
-    # Migrations must run over the DIRECT Neon endpoint: the pooled
-    # (PgBouncer transaction-mode) endpoint aborts multi-statement DDL
-    # transactions (SQLSTATE 25P02). The app itself keeps the pooled URL.
-    DIRECT_URL=$(printf '%s' "$DB_URL" | sed 's/-pooler\././')
+    echo "DB_URL=${DIRECT_URL}" >> "$ENV_FILE"
     DB_URL="$DIRECT_URL" php /var/www/html/app-core/artisan migrate --force
     DB_URL="$DIRECT_URL" php /var/www/html/app-core/artisan db:seed --class=AdminSeeder --force
     chown -R www-data:www-data /var/www/html/app-core/storage /var/www/html/app-core/bootstrap/cache

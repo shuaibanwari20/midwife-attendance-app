@@ -109,16 +109,21 @@ class MidwifeAdminController extends Controller
         $midwife = Midwife::findOrFail($id);
         $name = $midwife->full_name;
 
-        DB::transaction(function () use ($midwife) {
-            foreach (MonthlyWorkReport::where('midwife_id', $midwife->id)->get() as $report) {
-                foreach (MonthlyWorkReport::PHOTO_KINDS as $kind) {
-                    $path = $report->photoPath($kind);
-                    if ($path) {
-                        ReportPhotos::delete($path);
-                    }
+        // Photo files live OUTSIDE the database (Supabase bucket / local
+        // disk): delete them BEFORE the transaction so the transaction
+        // holds only SQL statements — an external HTTP call inside a DB
+        // transaction is what made this flow fail live (2026-11-29).
+        foreach (MonthlyWorkReport::where('midwife_id', $midwife->id)->get() as $report) {
+            foreach (MonthlyWorkReport::PHOTO_KINDS as $kind) {
+                $path = $report->photoPath($kind);
+                if ($path) {
+                    ReportPhotos::delete($path);
                 }
             }
-            Storage::disk('local')->deleteDirectory('work-reports/'.$midwife->id);
+        }
+        Storage::disk('local')->deleteDirectory('work-reports/'.$midwife->id);
+
+        DB::transaction(function () use ($midwife) {
             foreach ([
                 'attendances', 'leaves', 'problem_reports', 'monthly_work_reports',
                 'work_report_daily_entries', 'survey_responses', 'notifications',

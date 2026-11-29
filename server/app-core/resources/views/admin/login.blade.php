@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=20261129-s2">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#0A4A51">
     <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png">
@@ -19,7 +19,7 @@
 <body>
 <div class="login-wrap">
     <div class="login-card">
-        <div class="logo-big">ح</div>
+        <div class="logo-big logo-img"><img src="/img/arcs-logo.png" alt="جمعیت هلال احمر افغانی — سره میاشت"></div>
         <h1>{{ \App\Support\PanelText::t('حضور قابله') }}</h1>
         <div class="sub">{{ \App\Support\PanelText::t('پنل مدیریت موسسه — ورود مدیر') }}</div>
 

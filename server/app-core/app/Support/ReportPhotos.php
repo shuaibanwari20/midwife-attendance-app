@@ -14,7 +14,9 @@ use Symfony\Component\HttpFoundation\Response;
  * compatible, free tier), photos go to the bucket and survive redeploys;
  * without them the store falls back to the local disk exactly as before.
  * The S3 client is a hand-rolled SigV4 signer — the app ships no AWS SDK.
- * R2_ENDPOINT may override the endpoint (used by the local test rig).
+ * R2_ENDPOINT may override the endpoint (used by the local test rig, and by
+ * other S3-compatible providers — pair it with R2_REGION, since only R2
+ * signs with the 'auto' region).
  */
 class ReportPhotos
 {
@@ -85,8 +87,14 @@ class ReportPhotos
         $urlHost = (string) parse_url($base, PHP_URL_HOST);
         $port = parse_url($base, PHP_URL_PORT);
         $host = $port ? $urlHost.':'.$port : $urlHost;
+        $origin = (parse_url($base, PHP_URL_SCHEME) ?: 'https').'://'.$host;
+        // The endpoint may carry a base path (e.g. Supabase's /storage/v1/s3);
+        // SigV4 signs the FULL request path, so it must be part of the URI.
+        $basePath = rtrim((string) (parse_url($base, PHP_URL_PATH) ?: ''), '/');
+        // R2 signs with region 'auto'; other S3 providers need their real region.
+        $region = (string) (env('R2_REGION') ?: 'auto');
 
-        $uri = '/'.$bucket.'/'.implode('/', array_map('rawurlencode', explode('/', $key)));
+        $uri = $basePath.'/'.$bucket.'/'.implode('/', array_map('rawurlencode', explode('/', $key)));
         $payload = $bytes ?? '';
         $payloadHash = hash('sha256', $payload);
         $amzDate = gmdate('Ymd\THis\Z');
@@ -108,10 +116,10 @@ class ReportPhotos
         }
         $canonical .= "\n".$signed."\n".$payloadHash;
 
-        $scope = $date.'/auto/s3/aws4_request';
+        $scope = $date.'/'.$region.'/s3/aws4_request';
         $toSign = "AWS4-HMAC-SHA256\n".$amzDate."\n".$scope."\n".hash('sha256', $canonical);
         $kDate = hash_hmac('sha256', $date, 'AWS4'.$secret, true);
-        $kRegion = hash_hmac('sha256', 'auto', $kDate, true);
+        $kRegion = hash_hmac('sha256', $region, $kDate, true);
         $kService = hash_hmac('sha256', 's3', $kRegion, true);
         $kSigning = hash_hmac('sha256', 'aws4_request', $kService, true);
         $signature = hash_hmac('sha256', $toSign, $kSigning);
@@ -123,7 +131,7 @@ class ReportPhotos
             }
         }
 
-        $ch = curl_init(rtrim($base, '/').$uri);
+        $ch = curl_init($origin.$uri);
         curl_setopt_array($ch, [
             CURLOPT_CUSTOMREQUEST => $method,
             CURLOPT_HTTPHEADER => $curlHeaders,

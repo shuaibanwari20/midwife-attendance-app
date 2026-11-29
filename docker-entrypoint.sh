@@ -40,7 +40,7 @@ fi
 # pass the host's R2_* variables into the app env file so PHP can read
 # them. Without them the app keeps photos on the local disk as before.
 if [ -n "${R2_ACCOUNT_ID:-}" ]; then
-    for k in R2_ACCOUNT_ID R2_BUCKET R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
+    for k in R2_ACCOUNT_ID R2_BUCKET R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_ENDPOINT R2_REGION; do
         eval "v=\${$k:-}"
         if [ -n "$v" ]; then
             grep -v "^${k}=" "$ENV_FILE" > /tmp/env.r2 || true

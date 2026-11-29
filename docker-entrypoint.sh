@@ -36,4 +36,17 @@ if [ -n "${DB_URL:-}" ]; then
     DB_URL="$DIRECT_URL" php /var/www/html/app-core/artisan db:seed --class=AdminSeeder --force
     chown -R www-data:www-data /var/www/html/app-core/storage /var/www/html/app-core/bootstrap/cache
 fi
+# Feature 1 — durable report photos on Cloudflare R2 (S3-compatible):
+# pass the host's R2_* variables into the app env file so PHP can read
+# them. Without them the app keeps photos on the local disk as before.
+if [ -n "${R2_ACCOUNT_ID:-}" ]; then
+    for k in R2_ACCOUNT_ID R2_BUCKET R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
+        eval "v=\${$k:-}"
+        if [ -n "$v" ]; then
+            grep -v "^${k}=" "$ENV_FILE" > /tmp/env.r2 || true
+            mv /tmp/env.r2 "$ENV_FILE"
+            echo "${k}=${v}" >> "$ENV_FILE"
+        fi
+    done
+fi
 exec "$@"

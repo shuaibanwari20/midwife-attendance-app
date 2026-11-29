@@ -7,10 +7,10 @@ use App\Models\Midwife;
 use App\Models\MonthlyWorkReport;
 use App\Support\AttendanceService;
 use App\Support\DariDate;
+use App\Support\ReportPhotos;
 use App\Support\XlsxExporter;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class WorkReportAdminController extends Controller
@@ -64,7 +64,7 @@ class WorkReportAdminController extends Controller
         ]);
     }
 
-    /** Stream one report photo (kind = opv | opd | fp), stored on the local disk. */
+    /** Stream one report photo (kind = opv | opd | fp) from the photo store. */
     public function photo(int $id, string $kind)
     {
         if (!in_array($kind, MonthlyWorkReport::PHOTO_KINDS, true)) {
@@ -72,11 +72,11 @@ class WorkReportAdminController extends Controller
         }
         $report = MonthlyWorkReport::findOrFail($id);
         $path = $report->photoPath($kind);
-        if (!$path || !Storage::disk('local')->exists($path)) {
+        if (!$path || !ReportPhotos::exists($path)) {
             abort(404);
         }
 
-        return response()->file(Storage::disk('local')->path($path));
+        return ReportPhotos::serve($path);
     }
 
     /**

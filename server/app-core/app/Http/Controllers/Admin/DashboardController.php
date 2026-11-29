@@ -8,6 +8,7 @@ use App\Models\Leave;
 use App\Models\Midwife;
 use App\Support\AttendanceService;
 use App\Support\DariDate;
+use App\Support\RepeatAlerts;
 use Illuminate\View\View;
 
 /**
@@ -107,6 +108,7 @@ class DashboardController extends Controller
         return view('admin.dashboard', [
             'rows' => $rows,
             'counts' => $counts,
+            'repeatAlerts' => RepeatAlerts::offenders(),
             'total' => $midwives->count(),
             'now' => $now,
             'todayLabel' => DariDate::full($now),

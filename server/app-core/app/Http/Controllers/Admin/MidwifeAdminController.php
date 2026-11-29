@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Cluster;
 use App\Models\Midwife;
 use App\Models\MonthlyWorkReport;
+use App\Support\ReportPhotos;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -113,7 +114,7 @@ class MidwifeAdminController extends Controller
                 foreach (MonthlyWorkReport::PHOTO_KINDS as $kind) {
                     $path = $report->photoPath($kind);
                     if ($path) {
-                        Storage::disk('local')->delete($path);
+                        ReportPhotos::delete($path);
                     }
                 }
             }

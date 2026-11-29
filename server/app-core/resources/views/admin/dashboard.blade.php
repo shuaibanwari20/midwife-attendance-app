@@ -51,6 +51,33 @@
     </div>
 </div>
 
+<div class="card" style="border-inline-start:4px solid var(--red, #D9534F)">
+    <h2>⚠ {{ \App\Support\PanelText::t('هشدار غیبت و تأخیر تکراری') }}</h2>
+    <p class="sub">{{ \App\Support\PanelText::t('قابله‌هایی که در این ماه ۳ روز یا بیشتر غایب بوده‌اند یا ۴ بار یا بیشتر دیر آمده‌اند') }}</p>
+    @if(count($repeatAlerts))
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+            @foreach($repeatAlerts as $alert)
+                @php($am = $alert['midwife'])
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                    <a href="{{ route('admin.midwives.edit', $am->id) }}" style="font-weight:700;color:var(--teal-800)">{{ $am->full_name }}</a>
+                    <span class="chip chip-grey">{{ $am->code }}</span>
+                    @if($am->cluster)
+                        <span class="chip chip-teal">{{ $am->cluster->code }} — {{ $am->cluster->name }}</span>
+                    @endif
+                    @if($alert['absent'] > 0)
+                        <span class="chip chip-red"><span class="dot" style="background:#D9534F"></span>{{ \App\Support\PanelText::t('غیبت') }}: {{ \App\Support\DariDate::en($alert['absent']) }} {{ \App\Support\PanelText::t('روز') }}</span>
+                    @endif
+                    @if($alert['late'] > 0)
+                        <span class="chip chip-amber"><span class="dot" style="background:#D69E2E"></span>{{ \App\Support\PanelText::t('دیرکرد') }}: {{ \App\Support\DariDate::en($alert['late']) }} {{ \App\Support\PanelText::t('بار') }}</span>
+                    @endif
+                </div>
+            @endforeach
+        </div>
+    @else
+        <p class="sub" style="margin-top:8px">{{ \App\Support\PanelText::t('این ماه موردی نیست — همه قابله‌ها در حد مجاز هستند.') }}</p>
+    @endif
+</div>
+
 <div class="card">
     <h2>{{ \App\Support\PanelText::t('وضعیت زنده قابله‌ها') }}</h2>
     <div class="table-wrap">

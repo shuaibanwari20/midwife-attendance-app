@@ -6,10 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\MonthlyWorkReport;
 use App\Support\AttendanceService;
 use App\Support\DariDate;
+use App\Support\ReportPhotos;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class WorkReportController extends Controller
@@ -119,11 +119,11 @@ class WorkReportController extends Controller
             ->where('month', $month)
             ->first();
         $path = $report?->photoPath($kind);
-        if (!$path || !Storage::disk('local')->exists($path)) {
+        if (!$path || !ReportPhotos::exists($path)) {
             abort(404);
         }
 
-        return response()->file(Storage::disk('local')->path($path));
+        return ReportPhotos::serve($path);
     }
 
     /** Upload (or replace) one report photo: kind = opv | opd | fp. */
@@ -150,9 +150,9 @@ class WorkReportController extends Controller
 
         $old = $report->photoPath($data['kind']);
         $name = 'work-reports/' . $midwifeId . '/' . $data['month'] . '-' . $data['kind'] . '-' . Str::random(8) . '.jpg';
-        $request->file('photo')->storeAs(dirname($name), basename($name), 'local');
+        ReportPhotos::put($name, $request->file('photo')->getContent());
         if ($old) {
-            Storage::disk('local')->delete($old);
+            ReportPhotos::delete($old);
         }
         // A (re)sent photo goes back to "pending review" with no office note.
         $report->update([
@@ -187,7 +187,7 @@ class WorkReportController extends Controller
 
         $old = $report->photoPath($data['kind']);
         if ($old) {
-            Storage::disk('local')->delete($old);
+            ReportPhotos::delete($old);
         }
         $report->update([
             'photo_' . $data['kind'] => null,

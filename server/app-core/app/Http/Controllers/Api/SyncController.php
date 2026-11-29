@@ -30,6 +30,8 @@ class SyncController extends Controller
             'records.*.is_mocked' => ['nullable', 'boolean'],
             'records.*.kind' => ['nullable', 'in:checkin,checkout'],
             'records.*.bio_signature' => ['nullable', 'string', 'max:1024'],
+            'records.*.clock_drift_sec' => ['nullable', 'integer', 'between:-86400,86400'],
+            'records.*.clock_auto' => ['nullable', 'boolean'],
         ]);
 
         $midwife = $request->user()->load('cluster');
@@ -86,6 +88,16 @@ class SyncController extends Controller
                 $kabulTime = $deviceTime->copy()->setTimezone(AttendanceService::timezone());
                 $date = $kabulTime->toDateString();
 
+                // Clock guard (his order 2026-11-29): the app measures the
+                // wall-vs-monotonic drift at capture time; the SERVER makes
+                // the call. Suspect when |drift| >= 120s (the clock was
+                // moved) or the claimed time is in the future. The record
+                // is still stored — flagged, so the office decides.
+                $clockDrift = isset($record['clock_drift_sec']) ? (int) $record['clock_drift_sec'] : null;
+                $clockAuto = isset($record['clock_auto']) ? (bool) $record['clock_auto'] : null;
+                $clockSuspect = ($clockDrift !== null && abs($clockDrift) >= 120)
+                    || $kabulTime->greaterThan(AttendanceService::now()->addMinutes(5));
+
                 $existingToday = Attendance::where('midwife_id', $midwife->id)
                     ->whereDate('attendance_date', $date)
                     ->first();
@@ -138,6 +150,7 @@ class SyncController extends Controller
                         'checkout_gps_accuracy_m' => $accuracy,
                         'checkout_offline' => true,
                         'checkout_client_uuid' => $uuid,
+                        'clock_suspect' => $existingToday->clock_suspect || $clockSuspect,
                     ]);
                     $results[] = [
                         'client_uuid' => $uuid,
@@ -181,6 +194,9 @@ class SyncController extends Controller
                     'offline' => true,
                     'tracking_code' => AttendanceService::generateTrackingCode(),
                     'client_uuid' => $uuid,
+                    'clock_drift_sec' => $clockDrift,
+                    'clock_auto' => $clockAuto,
+                    'clock_suspect' => $clockSuspect,
                 ]);
 
                 $results[] = [

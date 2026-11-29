@@ -99,6 +99,9 @@
                         @else
                             <span class="chip chip-red"><span class="dot" style="background:#D9534F"></span>{{ \App\Support\PanelText::t('غایب') }}</span>
                         @endif
+                        @if($row['attendance'] && $row['attendance']->clock_suspect)
+                            <span class="chip chip-red" title="{{ \App\Support\PanelText::t('اختلاف ساعت گوشی') }}: {{ \App\Support\DariDate::en((string) abs((int) round(($row['attendance']->clock_drift_sec ?? 0) / 60))) }} {{ \App\Support\PanelText::t('دقیقه') }}@if($row['attendance']->clock_auto === false) — {{ \App\Support\PanelText::t('ساعت خودکار خاموش بود') }}@endif">⚠ {{ \App\Support\PanelText::t('ساعت مشکوک') }}</span>
+                        @endif
                     </td>
                     <td class="num">{{ $row['attendance'] ? \App\Support\DariDate::en($row['attendance']->tracking_code) : '—' }}</td>
                 </tr>

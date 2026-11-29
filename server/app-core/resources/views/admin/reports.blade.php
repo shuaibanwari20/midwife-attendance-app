@@ -138,6 +138,9 @@
                         @else
                             <span class="chip chip-teal">{{ \App\Support\PanelText::t('آنلاین') }}</span>
                         @endif
+                        @if($a->clock_suspect)
+                            <span class="chip chip-red" title="{{ \App\Support\PanelText::t('اختلاف ساعت گوشی') }}: {{ \App\Support\DariDate::en((string) abs((int) round(($a->clock_drift_sec ?? 0) / 60))) }} {{ \App\Support\PanelText::t('دقیقه') }}@if($a->clock_auto === false) — {{ \App\Support\PanelText::t('ساعت خودکار خاموش بود') }}@endif">⚠ {{ \App\Support\PanelText::t('ساعت مشکوک') }}</span>
+                        @endif
                     </td>
                     <td class="num">{{ \App\Support\DariDate::en($a->tracking_code) }}</td>
                 </tr>

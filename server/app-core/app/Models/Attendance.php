@@ -14,6 +14,7 @@ class Attendance extends Model
         'client_uuid',
         'checkout_at', 'checkout_lat', 'checkout_lng', 'checkout_distance_m',
         'checkout_gps_accuracy_m', 'checkout_offline', 'checkout_client_uuid',
+        'clock_drift_sec', 'clock_auto', 'clock_suspect',
     ];
 
     protected $casts = [
@@ -33,6 +34,9 @@ class Attendance extends Model
         'checkout_distance_m' => 'float',
         'checkout_gps_accuracy_m' => 'float',
         'checkout_offline' => 'boolean',
+        'clock_drift_sec' => 'integer',
+        'clock_auto' => 'boolean',
+        'clock_suspect' => 'boolean',
     ];
 
     public function midwife(): BelongsTo

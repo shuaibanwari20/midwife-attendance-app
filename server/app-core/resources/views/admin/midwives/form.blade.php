@@ -94,4 +94,26 @@
     <div class="form-hint" style="margin-top: 8px;">{{ \App\Support\PanelText::t('قابله کد را در اپ (پروفایل ← ثبت اثر انگشت) وارد می‌کند و انگشت خودش را اسکن می‌کند. اگر بعداً در گوشی انگشت تازه‌ای ثبت شود، کلید او خودکار باطل و حاضری بسته می‌شود.') }}</div>
 </div>
 @endif
+
+@if($midwife)
+<div class="card">
+    <h2>{{ \App\Support\PanelText::t('دستگاه متصل (ورود فقط از یک گوشی)') }}</h2>
+    <div style="margin-bottom: 10px;">
+        @if($midwife->device_id)
+            <span class="chip chip-green"><span class="dot" style="background:#2FA36B"></span>{{ \App\Support\PanelText::t('متصل است') }}</span>
+            <span style="color: var(--muted);">{{ \App\Support\PanelText::t('این حساب فقط از گوشی خودش باز می‌شود.') }}</span>
+        @else
+            <span class="chip chip-grey"><span class="dot" style="background:#9AA8AB"></span>{{ \App\Support\PanelText::t('هنوز متصل نیست') }}</span>
+            <span style="color: var(--muted);">{{ \App\Support\PanelText::t('در اولین ورود، گوشی او خودکار متصل می‌شود.') }}</span>
+        @endif
+    </div>
+    @if($midwife->device_id)
+    <form method="POST" action="{{ route('admin.midwives.reset-device', $midwife->id) }}" onsubmit="return confirm('{{ \App\Support\PanelText::t('اتصال دستگاه پاک شود؟ قابله باید با گوشی تازه دوباره وارد شود.') }}')">
+        @csrf
+        <button type="submit" class="btn btn-danger">{{ \App\Support\PanelText::t('ریست دستگاه') }}</button>
+    </form>
+    <div class="form-hint" style="margin-top: 8px;">{{ \App\Support\PanelText::t('وقتی قابله گوشی‌اش را عوض کرد یا اپ را از نو نصب کرد، این دکمه را بزنید — بعد می‌تواند با گوشی تازه وارد شود. نشست فعلی او هم بسته می‌شود.') }}</div>
+    @endif
+</div>
+@endif
 @endsection

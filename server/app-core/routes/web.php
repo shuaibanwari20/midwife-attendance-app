@@ -75,6 +75,7 @@ Route::prefix('admin')->group(function () {
         Route::delete('/midwives/{id}/force', [MidwifeAdminController::class, 'forceDestroy'])->name('admin.midwives.force-delete');
         Route::post('/midwives/{id}/reset-pin', [MidwifeAdminController::class, 'resetPin'])->name('admin.midwives.reset-pin');
         Route::post('/midwives/{id}/biometric-code', [MidwifeAdminController::class, 'issueBiometricCode'])->name('admin.midwives.biometric-code');
+        Route::post('/midwives/{id}/reset-device', [MidwifeAdminController::class, 'resetDevice'])->name('admin.midwives.reset-device');
         Route::post('/midwives/{id}/unbind-device', [MidwifeAdminController::class, 'unbindDevice'])->name('admin.midwives.unbind');
 
         Route::get('/leaves', [LeaveAdminController::class, 'index'])->name('admin.leaves.index');

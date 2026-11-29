@@ -77,6 +77,21 @@ class MidwifeAdminController extends Controller
             ->with('bio_code', $plain);
     }
 
+    /**
+     * Unbind the midwife's phone: clears device_id so the next login
+     * (new phone / reinstalled app) binds fresh, and revokes her
+     * existing sessions so the old phone is signed out everywhere.
+     */
+    public function resetDevice(int $id): RedirectResponse
+    {
+        $midwife = Midwife::findOrFail($id);
+        $midwife->device_id = null;
+        $midwife->save();
+        $midwife->tokens()->delete();
+
+        return back()->with('ok', 'اتصال دستگاه قابله «'.$midwife->full_name.'» پاک شد. حالا می‌تواند با گوشی تازه وارد شود.');
+    }
+
     public function update(Request $request, int $id): RedirectResponse
     {
         $midwife = Midwife::findOrFail($id);

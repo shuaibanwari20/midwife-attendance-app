@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureAdmin::class,
+            'force_password_change' => \App\Http\Middleware\ForcePasswordChange::class,
         ]);
 
         // Feature 44 — panel language (Dari / Pashto) from the session.

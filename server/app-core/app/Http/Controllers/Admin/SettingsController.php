@@ -26,7 +26,27 @@ class SettingsController extends Controller
             'appLatestVersion' => (int) (Setting::get('app_latest_version_code') ?: 1),
             'appUpdateUrl' => (string) (Setting::get('app_update_url') ?: ''),
             'appUpdateNote' => (string) (Setting::get('app_update_note') ?: ''),
+            'supervisorPhone' => (string) (Setting::get('supervisor_phone') ?: ''),
         ]);
+    }
+
+    /**
+     * Supervisor contact (his order 2026-11-30): the number is set HERE in
+     * the panel — the midwife app reads it from /api/server-time and shows
+     * its «تماس با سرپرست» button only when a number is set.
+     */
+    public function updateContact(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'supervisor_phone' => ['nullable', 'string', 'max:30', 'regex:/^[0-9+\s\-()]+$/'],
+        ], [
+            'supervisor_phone.regex' => 'شمارهٔ تماس نامعتبر است.',
+            'supervisor_phone.max' => 'شمارهٔ تماس نامعتبر است.',
+        ]);
+
+        Setting::set('supervisor_phone', trim((string) ($data['supervisor_phone'] ?? '')));
+
+        return back()->with('ok', 'شمارهٔ تماس سرپرست ذخیره شد.');
     }
 
     /**
@@ -121,6 +141,8 @@ class SettingsController extends Controller
         $passwordChanged = ! empty($data['password']);
         if ($passwordChanged) {
             $user->password = Hash::make($data['password']);
+            // Own password set — the forced-change gate opens.
+            $user->must_change_password = false;
         }
 
         $user->save();

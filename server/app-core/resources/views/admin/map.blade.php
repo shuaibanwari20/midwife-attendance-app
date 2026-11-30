@@ -27,7 +27,7 @@
 <div class="page-title">
     <div>
         <h1>{{ \App\Support\PanelText::t('نقشه کلسترها') }}</h1>
-        <div class="sub">42 کلستر روی نقشه OpenStreetMap — روی نشانه کلیک کنید تا وضعیت امروز قابله‌ها را ببینید</div>
+        <div class="sub">45 کلستر روی نقشه OpenStreetMap — روی نشانه کلیک کنید تا وضعیت امروز قابله‌ها را ببینید</div>
     </div>
     <div class="actions">
         <span class="chip chip-gold" id="date-chip">{{ \App\Support\PanelText::t('در حال بارگذاری...') }}</span>

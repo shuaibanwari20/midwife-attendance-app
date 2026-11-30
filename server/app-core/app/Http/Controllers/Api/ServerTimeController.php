@@ -32,6 +32,9 @@ class ServerTimeController extends Controller
                 // Two-time attendance: the check-out window (بازهٔ خروج).
                 'checkout_start' => AttendanceService::checkoutStart()->format('H:i'),
                 'checkout_end' => AttendanceService::checkoutEnd()->format('H:i'),
+                // Supervisor contact — set in the admin panel (Settings);
+                // the app shows its call-supervisor button only when set.
+                'supervisor_phone' => (string) (Setting::get('supervisor_phone') ?: ''),
                 // Feature 30 — newest published app version (update banner).
                 'app_update' => [
                     'latest_version_code' => (int) (Setting::get('app_latest_version_code') ?: 1),

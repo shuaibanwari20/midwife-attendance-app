@@ -10,6 +10,13 @@
     </div>
 </div>
 
+@if(auth()->user()->must_change_password)
+    <div class="card" style="border:2px solid #C0392B;background:#FDECEA;">
+        <h2 style="color:#922B21;">{{ \App\Support\PanelText::t('رمز عبور پیش‌فرض را تغییر دهید') }}</h2>
+        <p class="form-hint" style="color:#922B21;">{{ \App\Support\PanelText::t('تا زمانی که رمز پیش‌فرض را در کارت «حساب مدیر» (پایین) به رمز خودتان تغییر ندهید، بقیهٔ بخش‌های پنل قفل است.') }}</p>
+    </div>
+@endif
+
 <div class="card gold-top">
     <h2>{{ \App\Support\PanelText::t('حساب مدیر') }}</h2>
     @if(auth()->user()->email === 'admin@anwari.tech')
@@ -101,6 +108,23 @@
             </tbody>
         </table>
     </div>
+</div>
+
+<div class="card">
+    <h2>{{ \App\Support\PanelText::t('تماس سرپرست') }}</h2>
+    <form method="POST" action="{{ route('admin.settings.contact') }}">
+        @csrf
+        <div class="form-grid">
+            <div>
+                <label class="field-label">{{ \App\Support\PanelText::t('شمارهٔ تماس سرپرست') }}</label>
+                <input class="form-control num" type="tel" name="supervisor_phone" dir="ltr" placeholder="+93 700 000 000" value="{{ old('supervisor_phone', $supervisorPhone) }}">
+                <div class="form-hint">{{ \App\Support\PanelText::t('در اپ قابله‌ها دکمهٔ «تماس با سرپرست» با این شماره کار می‌کند؛ خالی باشد، آن دکمه نمایش داده نمی‌شود.') }}</div>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{{ \App\Support\PanelText::t('ذخیرهٔ شمارهٔ سرپرست') }}</button>
+        </div>
+    </form>
 </div>
 
 <div class="card gold-top">

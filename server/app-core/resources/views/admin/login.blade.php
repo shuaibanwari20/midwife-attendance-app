@@ -46,7 +46,6 @@
             <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">{{ \App\Support\PanelText::t('ورود به پنل') }}</button>
         </form>
 
-        <p class="muted small text-center" style="margin-top: 18px;">{{ \App\Support\PanelText::t('حساب پیش‌فرض: admin@anwari.tech / admin1234') }}<br>{{ \App\Support\PanelText::t('رمز عبور را پس از اولین ورود از بخش «تنظیمات» تغییر دهید.') }}</p>
     </div>
 </div>
 </body>

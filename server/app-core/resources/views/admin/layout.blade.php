@@ -24,7 +24,7 @@
     <aside class="sidebar" id="sidebar" aria-label="منوی اصلی">
         <div class="side-brand">
             <div class="logo">ح</div>
-            <div class="brand-text">{{ \App\Support\PanelText::t('حضور قابله') }}<small>{{ \App\Support\PanelText::t('پنل مدیریت موسسه — 42 کلستر') }}</small>
+            <div class="brand-text">{{ \App\Support\PanelText::t('حضور قابله') }}<small>{{ \App\Support\PanelText::t('پنل مدیریت موسسه — 45 کلستر') }}</small>
             </div>
             <button type="button" class="side-close" id="sideClose" aria-label="بستن منو">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>

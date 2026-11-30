@@ -59,7 +59,7 @@
         <div class="logo">ح</div>
         <div>
             <h1>حضور قابله — گزارش ماهانهٔ حضور و غیاب</h1>
-            <div class="sub">پنل مدیریت موسسه — 42 کلستر · تاریخ‌ها میلادی (عیسوی)</div>
+            <div class="sub">پنل مدیریت موسسه — 45 کلستر · تاریخ‌ها میلادی (عیسوی)</div>
         </div>
         <div class="month">
             <div class="m">{{ \App\Support\DariDate::monthYear($monthStart) }}</div>

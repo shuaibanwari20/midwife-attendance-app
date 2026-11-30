@@ -37,7 +37,7 @@ Route::prefix('admin')->group(function () {
     Route::get('login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
     Route::post('login', [AdminAuthController::class, 'login'])->name('admin.login.submit')->middleware('throttle:10,1');
 
-    Route::middleware(['web', 'auth', 'admin'])->group(function () {
+    Route::middleware(['web', 'auth', 'admin', 'force_password_change'])->group(function () {
         Route::post('logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 
         Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
@@ -95,6 +95,7 @@ Route::prefix('admin')->group(function () {
         Route::post('/settings', [SettingsController::class, 'update'])->name('admin.settings.update');
         Route::post('/settings/rules', [SettingsController::class, 'updateRules'])->name('admin.settings.rules');
         Route::post('/settings/app-version', [SettingsController::class, 'updateAppVersion'])->name('admin.settings.appVersion');
+        Route::post('/settings/contact', [SettingsController::class, 'updateContact'])->name('admin.settings.contact');
         Route::get('/backup', [BackupController::class, 'download'])->name('admin.backup');
         Route::get('/search', SearchController::class)->name('admin.search');
     });

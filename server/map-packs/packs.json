@@ -5,13 +5,13 @@
   "nameEn": "Kandahar",
   "file": "kandahar.zip",
   "tiles": 695,
-  "zipBytes": 6671498,
-  "rawBytes": 6595550,
+  "zipBytes": 1377731,
+  "rawBytes": 1307294,
   "zooms": [
    9,
    12
   ],
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-02"
  }
 ]

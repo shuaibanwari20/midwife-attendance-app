@@ -19,7 +19,7 @@ class AdminSeeder extends Seeder
                 'name' => 'مدیر موسسه',
                 'password' => Hash::make('admin1234'),
                 'is_admin' => true,
-                'must_change_password' => true,
+                'must_change_password' => false, // gate removed at his order 2026-12-02
             ]
         );
     }

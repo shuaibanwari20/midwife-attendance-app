@@ -1,11 +1,341 @@
 [
   {
+    "id": "badakhshan",
+    "nameFa": "بدخشان",
+    "nameEn": "Badakhshan",
+    "format": "vector",
+    "file": "badakhshan.pmtiles",
+    "bytes": 12550574,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "badghis",
+    "nameFa": "بادغیس",
+    "nameEn": "Badghis",
+    "format": "vector",
+    "file": "badghis.pmtiles",
+    "bytes": 2763691,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "baghlan",
+    "nameFa": "بغلان",
+    "nameEn": "Baghlan",
+    "format": "vector",
+    "file": "baghlan.pmtiles",
+    "bytes": 5574511,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "balkh",
+    "nameFa": "بلخ",
+    "nameEn": "Balkh",
+    "format": "vector",
+    "file": "balkh.pmtiles",
+    "bytes": 5024424,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "bamyan",
+    "nameFa": "بامیان",
+    "nameEn": "Bamyan",
+    "format": "vector",
+    "file": "bamyan.pmtiles",
+    "bytes": 7276557,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "daykundi",
+    "nameFa": "دایکندی",
+    "nameEn": "Daykundi",
+    "format": "vector",
+    "file": "daykundi.pmtiles",
+    "bytes": 4321141,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "farah",
+    "nameFa": "فراه",
+    "nameEn": "Farah",
+    "format": "vector",
+    "file": "farah.pmtiles",
+    "bytes": 3576001,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "faryab",
+    "nameFa": "فاریاب",
+    "nameEn": "Faryab",
+    "format": "vector",
+    "file": "faryab.pmtiles",
+    "bytes": 2720284,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "ghazni",
+    "nameFa": "غزني",
+    "nameEn": "Ghazni",
+    "format": "vector",
+    "file": "ghazni.pmtiles",
+    "bytes": 4161224,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "ghor",
+    "nameFa": "غور",
+    "nameEn": "Ghor",
+    "format": "vector",
+    "file": "ghor.pmtiles",
+    "bytes": 5810049,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "helmand",
+    "nameFa": "هلمند",
+    "nameEn": "Helmand",
+    "format": "vector",
+    "file": "helmand.pmtiles",
+    "bytes": 5675537,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "herat",
+    "nameFa": "هرات",
+    "nameEn": "Herat",
+    "format": "vector",
+    "file": "herat.pmtiles",
+    "bytes": 11021972,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "jawzjan",
+    "nameFa": "جوزجان",
+    "nameEn": "Jawzjan",
+    "format": "vector",
+    "file": "jawzjan.pmtiles",
+    "bytes": 1517913,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "kabul",
+    "nameFa": "کابل",
+    "nameEn": "Kabul",
+    "format": "vector",
+    "file": "kabul.pmtiles",
+    "bytes": 12976604,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
     "id": "kandahar",
     "nameFa": "کندهار",
     "nameEn": "Kandahar",
     "format": "vector",
     "file": "kandahar.pmtiles",
-    "bytes": 8064116,
+    "bytes": 6700227,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "kapisa",
+    "nameFa": "کاپیسا",
+    "nameEn": "Kapisa",
+    "format": "vector",
+    "file": "kapisa.pmtiles",
+    "bytes": 753141,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "khost",
+    "nameFa": "خوست",
+    "nameEn": "Khost",
+    "format": "vector",
+    "file": "khost.pmtiles",
+    "bytes": 2885894,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "kunar",
+    "nameFa": "کنړ",
+    "nameEn": "Kunar",
+    "format": "vector",
+    "file": "kunar.pmtiles",
+    "bytes": 1037227,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "kunduz",
+    "nameFa": "کندز",
+    "nameEn": "Kunduz",
+    "format": "vector",
+    "file": "kunduz.pmtiles",
+    "bytes": 4266957,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "laghman",
+    "nameFa": "لغمان",
+    "nameEn": "Laghman",
+    "format": "vector",
+    "file": "laghman.pmtiles",
+    "bytes": 973465,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "logar",
+    "nameFa": "لوګر",
+    "nameEn": "Logar",
+    "format": "vector",
+    "file": "logar.pmtiles",
+    "bytes": 1194594,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "nangarhar",
+    "nameFa": "ننګرهار",
+    "nameEn": "Nangarhar",
+    "format": "vector",
+    "file": "nangarhar.pmtiles",
+    "bytes": 7579089,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "nimruz",
+    "nameFa": "نیمروز",
+    "nameEn": "Nimruz",
+    "format": "vector",
+    "file": "nimruz.pmtiles",
+    "bytes": 3481538,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "nuristan",
+    "nameFa": "نورستان",
+    "nameEn": "Nuristan",
+    "format": "vector",
+    "file": "nuristan.pmtiles",
+    "bytes": 1077642,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "paktia",
+    "nameFa": "پکتیا",
+    "nameEn": "Paktia",
+    "format": "vector",
+    "file": "paktia.pmtiles",
+    "bytes": 1920808,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "paktika",
+    "nameFa": "پکتیکا",
+    "nameEn": "Paktika",
+    "format": "vector",
+    "file": "paktika.pmtiles",
+    "bytes": 2858575,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "panjshir",
+    "nameFa": "پنجشیر",
+    "nameEn": "Panjshir",
+    "format": "vector",
+    "file": "panjshir.pmtiles",
+    "bytes": 1022185,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "parwan",
+    "nameFa": "پروان",
+    "nameEn": "Parwan",
+    "format": "vector",
+    "file": "parwan.pmtiles",
+    "bytes": 1902506,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "samangan",
+    "nameFa": "سمنگان",
+    "nameEn": "Samangan",
+    "format": "vector",
+    "file": "samangan.pmtiles",
+    "bytes": 2147718,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "sar-e-pol",
+    "nameFa": "سرپل",
+    "nameEn": "Sar-e Pol",
+    "format": "vector",
+    "file": "sar-e-pol.pmtiles",
+    "bytes": 1724505,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "takhar",
+    "nameFa": "تخار",
+    "nameEn": "Takhar",
+    "format": "vector",
+    "file": "takhar.pmtiles",
+    "bytes": 5806305,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "uruzgan",
+    "nameFa": "اروزګان",
+    "nameEn": "Uruzgan",
+    "format": "vector",
+    "file": "uruzgan.pmtiles",
+    "bytes": 1685842,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "wardak",
+    "nameFa": "وردک",
+    "nameEn": "Wardak",
+    "format": "vector",
+    "file": "wardak.pmtiles",
+    "bytes": 2081289,
+    "version": 3,
+    "updated": "2026-12-02"
+  },
+  {
+    "id": "zabul",
+    "nameFa": "زابل",
+    "nameEn": "Zabul",
+    "format": "vector",
+    "file": "zabul.pmtiles",
+    "bytes": 2402059,
     "version": 3,
     "updated": "2026-12-02"
   }

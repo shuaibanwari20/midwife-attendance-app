@@ -1,17 +1,12 @@
 [
- {
-  "id": "kandahar",
-  "nameFa": "کندهار",
-  "nameEn": "Kandahar",
-  "file": "kandahar.zip",
-  "tiles": 695,
-  "zipBytes": 1377731,
-  "rawBytes": 1307294,
-  "zooms": [
-   9,
-   12
-  ],
-  "version": 2,
-  "updated": "2026-12-02"
- }
+  {
+    "id": "kandahar",
+    "nameFa": "کندهار",
+    "nameEn": "Kandahar",
+    "format": "vector",
+    "file": "kandahar.pmtiles",
+    "bytes": 8064116,
+    "version": 3,
+    "updated": "2026-12-02"
+  }
 ]

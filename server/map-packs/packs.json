@@ -1,0 +1,17 @@
+[
+ {
+  "id": "kandahar",
+  "nameFa": "کندهار",
+  "nameEn": "Kandahar",
+  "file": "kandahar.zip",
+  "tiles": 695,
+  "zipBytes": 6671498,
+  "rawBytes": 6595550,
+  "zooms": [
+   9,
+   12
+  ],
+  "version": 1,
+  "updated": "2026-12-02"
+ }
+]

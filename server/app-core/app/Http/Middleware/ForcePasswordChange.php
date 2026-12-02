@@ -7,29 +7,16 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Item 1 hardening (his order 2026-11-30): while the admin account still
- * uses the seeded default password, the panel is locked to the Settings
- * page — the admin must set their own password before anything else in
- * the panel opens. The flag is set by the seeder/migration and cleared
- * by SettingsController when the password actually changes.
+ * Removed at his order (2026-12-02): the forced password-change gate
+ * bothered the admin («این مزاحم نشوه»), so this middleware is now a
+ * pass-through. The must_change_password column/flag still exists but
+ * nothing enforces it; changing the password stays voluntary in
+ * Settings. Kept as a class so bootstrap/app.php wiring stays valid.
  */
 class ForcePasswordChange
 {
     public function handle(Request $request, Closure $next): Response
     {
-        $user = $request->user();
-
-        if (
-            $user &&
-            $user->must_change_password &&
-            ! $request->routeIs('admin.settings*') &&
-            ! $request->routeIs('admin.logout')
-        ) {
-            return redirect()
-                ->route('admin.settings')
-                ->with('ok', 'برای امنیت پنل، اول رمز عبور پیش‌فرض را به رمز خودتان تغییر دهید — در کارت «حساب مدیر» رمز فعلی را وارد کنید و رمز جدید بنویسید.');
-        }
-
         return $next($request);
     }
 }

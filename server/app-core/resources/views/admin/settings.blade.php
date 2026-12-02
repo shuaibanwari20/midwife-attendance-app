@@ -10,13 +10,6 @@
     </div>
 </div>
 
-@if(auth()->user()->must_change_password)
-    <div class="card" style="border:2px solid #C0392B;background:#FDECEA;">
-        <h2 style="color:#922B21;">{{ \App\Support\PanelText::t('رمز عبور پیش‌فرض را تغییر دهید') }}</h2>
-        <p class="form-hint" style="color:#922B21;">{{ \App\Support\PanelText::t('تا زمانی که رمز پیش‌فرض را در کارت «حساب مدیر» (پایین) به رمز خودتان تغییر ندهید، بقیهٔ بخش‌های پنل قفل است.') }}</p>
-    </div>
-@endif
-
 <div class="card gold-top">
     <h2>{{ \App\Support\PanelText::t('حساب مدیر') }}</h2>
     @if(auth()->user()->email === 'admin@anwari.tech')
